@@ -56,9 +56,10 @@ Resizing and aligning never reload the player, so a playing video keeps playing.
 `editor.getHTML()` produces a standard YouTube embed that is responsive on its own, without any stylesheet:
 
 ```html
+<!-- other YouTube attributes (allowfullscreen, rel, …) omitted -->
 <div data-youtube-video="">
   <iframe
-    src="https://www.youtube-nocookie.com/embed/…"
+    src="https://www.youtube-nocookie.com/embed/…?rel=1"
     width="480"
     height="270"
     data-align="center"
