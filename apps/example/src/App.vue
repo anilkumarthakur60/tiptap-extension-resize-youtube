@@ -2,7 +2,7 @@
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
 import Youtube from '@tiptap/extension-youtube'
-import { YoutubeResize } from '../../src/package'
+import { YoutubeResize } from '@anilkumarthakur/tiptap-extension-resize-youtube'
 
 const editor = useEditor({
   extensions: [
@@ -25,7 +25,7 @@ function addSampleVideo() {
     ?.chain()
     .focus()
     .setYoutubeVideo({
-      src: 'https://youtu.be/LitG4iAs_C0',
+      src: 'https://youtu.be/VcnROkRhJ34',
       width: 560,
       height: 315
     })

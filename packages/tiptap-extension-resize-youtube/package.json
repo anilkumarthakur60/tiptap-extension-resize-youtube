@@ -1,0 +1,70 @@
+{
+  "name": "@anilkumarthakur/tiptap-extension-resize-youtube",
+  "version": "0.0.7",
+  "description": "Resizable YouTube embed extension for TipTap with drag controls and alignment options",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://anilkumarthakur60.github.io/tiptap-extension-resize-youtube/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anilkumarthakur60/tiptap-extension-resize-youtube.git",
+    "directory": "packages/tiptap-extension-resize-youtube"
+  },
+  "bugs": {
+    "url": "https://github.com/anilkumarthakur60/tiptap-extension-resize-youtube/issues"
+  },
+  "keywords": [
+    "tiptap",
+    "extension",
+    "youtube",
+    "resize",
+    "video",
+    "plugin",
+    "media",
+    "responsive",
+    "embed"
+  ],
+  "main": "dist/index.umd.js",
+  "module": "dist/index.es.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.es.js",
+      "require": "./dist/index.umd.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.es.js",
+        "require": "./dist/index.umd.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc && vite build",
+    "typecheck": "tsc",
+    "prepack": "cp ../../README.md README.md"
+  },
+  "peerDependencies": {
+    "@tiptap/core": "^3.15.3",
+    "@tiptap/extension-youtube": "^3.15.3",
+    "@tiptap/pm": "^3.15.3"
+  },
+  "devDependencies": {
+    "@tiptap/core": "catalog:",
+    "@tiptap/extension-youtube": "catalog:",
+    "@tiptap/pm": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-dts": "^5.1.2"
+  }
+}

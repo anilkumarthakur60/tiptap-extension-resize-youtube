@@ -1,0 +1,19 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+
+# Shared dependency versions. Reference them from a package.json with "catalog:".
+catalog:
+  '@tiptap/core': ^3.35.2
+  '@tiptap/extension-youtube': ^3.35.2
+  '@tiptap/pm': ^3.35.2
+  '@tiptap/starter-kit': ^3.35.2
+  '@tiptap/vue-3': ^3.35.2
+  '@types/node': ^26.6.11
+  '@vitejs/plugin-vue': ^6.1.1
+  '@vue/tsconfig': ^0.9.1
+  # typescript-eslint and vue-tsc do not support TypeScript 7 yet.
+  typescript: ^6.0.3
+  vite: ^8.4.2
+  vue: ^3.5.47
+  vue-tsc: ^3.4.1

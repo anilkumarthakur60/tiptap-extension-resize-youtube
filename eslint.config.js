@@ -6,12 +6,11 @@ import tseslint from 'typescript-eslint'
 export default [
   {
     ignores: [
-      'node_modules/**',
-      'dist/**',
+      '**/node_modules/**',
+      '**/dist/**',
       '**/*.d.ts',
-      'package-lock.json',
-      'example/**',
-      'docs/**',
+      'pnpm-lock.yaml',
+      'apps/**',
       '.vitepress/**',
       '**/*.min.js',
       'build/**',

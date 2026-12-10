@@ -126,6 +126,24 @@ MIT License — free to use in commercial and open-source projects.
 Contributions are welcome!
 Feel free to open issues or submit pull requests.
 
+This repository is a [pnpm](https://pnpm.io) workspace:
+
+| Path                                       | What it is                               |
+| ------------------------------------------ | ---------------------------------------- |
+| `packages/tiptap-extension-resize-youtube` | The published npm package                |
+| `apps/example`                             | Vue demo app (uses the package's source) |
+| `apps/docs`                                | VitePress documentation site             |
+
+```bash
+pnpm install
+pnpm dev            # run the example app
+pnpm build          # build the library
+pnpm typecheck && pnpm lint && pnpm format:check
+pnpm docs:dev       # run the docs site
+```
+
+Publish from the package folder with `pnpm publish` (not `npm publish`), so that `catalog:` versions and `publishConfig` are applied.
+
 ---
 
 🚀 **Happy Coding!** 🚀
