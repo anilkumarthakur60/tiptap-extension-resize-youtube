@@ -11,18 +11,15 @@ Get up and running with TipTap YouTube Resize in minutes.
 ```typescript
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
-import Youtube from '@tiptap/extension-youtube'
-import YoutubeResize from '@anilkumarthakur/tiptap-extension-resize-youtube'
+import { YoutubeResize } from '@anilkumarthakur/tiptap-extension-resize-youtube'
 
 const editor = useEditor({
   extensions: [
     StarterKit,
-    Youtube.configure({
+    // Replaces the Youtube extension and accepts all of its options
+    YoutubeResize.configure({
       controls: true,
       nocookie: true
-    }),
-    YoutubeResize.configure({
-      // Options here
     })
   ],
   content: `
@@ -44,15 +41,24 @@ const editor = useEditor({
 
 ## Key Features
 
-- 🎯 **Hover to Show**: Move your mouse over videos to reveal resize handles and alignment controls
-- 🖱️ **Click Support**: Can also click videos to show controls
-- 🔄 **Drag to Resize**: Click and drag video corners to resize
-- 📍 **Alignment Control**: Align videos to left, center, or right
-- ⌨️ **Keyboard Support**: Full keyboard accessibility
-- 🎨 **Responsive Design**: Videos scale properly on all devices
+- 🎯 **Hover to show**: resize handles and a toolbar appear when you hover a video
+- 🔄 **Drag to resize**: edges change only the width or the height, corners keep the aspect ratio (<kbd>Shift</kbd> inverts both)
+- 📍 **Alignment**: left, center or right from the toolbar or with `setYoutubeAlignment()`
+- ▶️ **No reloads**: resizing or aligning never restarts a playing video
+- 📱 **Touch and responsive**: works with touch, and saved videos shrink to fit small screens
+- ♿ **Accessible toolbar**: real buttons with labels and pressed states
 
 ## Next Steps
 
 - Explore [Setup and Configuration](./setup)
+- See the [Vue, React and plain JavaScript examples](./examples)
 - Learn about all [Options](./options)
 - Check the [API Reference](/api/extension)
+
+## Insert a video
+
+```typescript
+editor.commands.setYoutubeVideo({ src: 'https://www.youtube.com/watch?v=VcnROkRhJ34' })
+```
+
+Pasting a YouTube link into the editor embeds it too.

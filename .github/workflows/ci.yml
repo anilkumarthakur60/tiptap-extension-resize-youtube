@@ -44,14 +44,17 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Run tests
+        run: pnpm test
+
       - name: Run Format Check
         run: pnpm format:check
 
       - name: Run Linter
         run: pnpm lint
 
-      - name: Build example
-        run: pnpm build:example
+      - name: Build examples (Vue + React)
+        run: pnpm build:examples
 
   build-docs-test:
     needs: test

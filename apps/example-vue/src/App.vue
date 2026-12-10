@@ -1,35 +1,44 @@
 <script setup lang="ts">
+import { ref, watch } from 'vue'
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
-import Youtube from '@tiptap/extension-youtube'
 import { YoutubeResize } from '@anilkumarthakur/tiptap-extension-resize-youtube'
+
+const SAMPLE_VIDEO = 'https://youtu.be/VcnROkRhJ34'
+
+const url = ref('')
+const urlError = ref('')
+const editable = ref(true)
 
 const editor = useEditor({
   extensions: [
     StarterKit,
-    Youtube.configure({
+    // YoutubeResize replaces the Youtube extension and accepts all of its options.
+    YoutubeResize.configure({
       controls: true,
-      nocookie: true
-    }),
-    YoutubeResize
+      nocookie: true,
+      alignment: 'center'
+    })
   ],
   content: `
     <h2>Try resizing a YouTube video</h2>
-    <p>Click the video once, then drag the corner/edge handles to resize it.</p>
-    <p>You can also insert a sample video using the button above.</p>
+    <p>Hover the video to show its handles, then drag a corner or an edge to resize it.</p>
+    <div data-youtube-video><iframe src="https://www.youtube-nocookie.com/embed/VcnROkRhJ34" width="560" height="315"></iframe></div>
+    <p>Click the video to select it. Use the toolbar to align it or reset its size.</p>
   `
 })
 
-function addSampleVideo() {
-  editor.value
-    ?.chain()
-    .focus()
-    .setYoutubeVideo({
-      src: 'https://youtu.be/VcnROkRhJ34',
-      width: 560,
-      height: 315
-    })
-    .run()
+watch(editable, (value) => editor.value?.setEditable(value))
+
+function insertVideo(src: string) {
+  urlError.value = ''
+  const inserted = editor.value?.chain().focus().setYoutubeVideo({ src }).run()
+  if (!inserted) urlError.value = 'That does not look like a YouTube link.'
+  return inserted
+}
+
+function insertFromInput() {
+  if (url.value.trim() && insertVideo(url.value.trim())) url.value = ''
 }
 </script>
 
@@ -40,10 +49,11 @@ function addSampleVideo() {
         <div class="hero__text">
           <h1>YouTube Video Resizer</h1>
           <p class="subtitle">Interactive demo of the Tiptap YouTube Resize Extension</p>
+          <span class="stack">Vue 3</span>
         </div>
 
         <div class="hero__actions">
-          <button class="btn btn--primary" type="button" @click="addSampleVideo">
+          <button class="btn btn--primary" type="button" @click="insertVideo(SAMPLE_VIDEO)">
             Insert sample video
           </button>
         </div>
@@ -54,11 +64,27 @@ function addSampleVideo() {
           <div class="card__head">
             <div>
               <h3>Editor</h3>
-              <p class="muted">Click the video, then drag the corner/edge handles to resize.</p>
+              <p class="muted">Hover a video, then drag a corner or edge handle to resize it.</p>
             </div>
 
-            <div class="badge">Resizable</div>
+            <label class="toggle">
+              <input v-model="editable" type="checkbox" />
+              <span>{{ editable ? 'Editable' : 'Read-only' }}</span>
+            </label>
           </div>
+
+          <form class="insert" @submit.prevent="insertFromInput">
+            <input
+              v-model="url"
+              class="insert__input"
+              type="url"
+              placeholder="Paste a YouTube URL…"
+              aria-label="YouTube URL"
+              :disabled="!editable"
+            />
+            <button class="btn" type="submit" :disabled="!editable || !url.trim()">Insert</button>
+          </form>
+          <p v-if="urlError" class="error" role="alert">{{ urlError }}</p>
 
           <div class="editorWrap">
             <EditorContent :editor="editor" class="editor" />
@@ -71,16 +97,21 @@ function addSampleVideo() {
           </div>
 
           <ul class="tips">
-            <li>Click the video once to show resize handles.</li>
-            <li>Drag corners to keep proportion, edges for free resize (if supported).</li>
-            <li>Try different widths to test responsive behavior.</li>
+            <li>Hover a video to show its resize handles and toolbar.</li>
+            <li>Drag a left or right edge to change only the width.</li>
+            <li>Drag a top or bottom edge to change only the height.</li>
+            <li>Drag a corner to resize while keeping the aspect ratio.</li>
+            <li>Hold <kbd>Shift</kbd> to invert this: edges keep the ratio, corners go free.</li>
+            <li>Press <kbd>Esc</kbd> mid-drag to cancel.</li>
+            <li>Click once to select the video (drag it to move it), click again to play it.</li>
+            <li>Use the toolbar to align left, center or right, or to reset the size.</li>
           </ul>
 
           <div class="divider"></div>
 
           <p class="muted small">
-            You can paste a YouTube URL directly if your extension supports it, or insert via
-            command.
+            Pasting a YouTube link straight into the editor also embeds it. Switch to
+            <strong>Read-only</strong> to see how saved content renders.
           </p>
         </aside>
       </main>
@@ -199,16 +230,6 @@ function addSampleVideo() {
   font-size: 12px;
 }
 
-/* ---- Badge ---- */
-.badge {
-  padding: 6px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  color: #dbeafe;
-  background: rgba(59, 130, 246, 0.18);
-  border: 1px solid rgba(59, 130, 246, 0.35);
-}
-
 /* ---- Buttons ---- */
 .btn {
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -273,11 +294,62 @@ function addSampleVideo() {
   text-decoration: underline;
 }
 
-/* Make YouTube embeds look nicer */
-.editor :deep(.ProseMirror .youtube) {
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+/* ---- Insert form ---- */
+.insert {
+  display: flex;
+  gap: 8px;
+  padding: 16px 16px 0;
+}
+
+.insert__input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(3, 7, 18, 0.55);
+  color: inherit;
+  font: inherit;
+}
+
+.insert__input:focus {
+  outline: 2px solid rgba(99, 102, 241, 0.8);
+  outline-offset: 1px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 8px 16px 0;
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+/* ---- Editable toggle ---- */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+
+kbd {
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+}
+
+/* Theme the extension's controls */
+.editor :deep(.tiptap-youtube-resize) {
+  --tyr-accent: #6366f1;
+  margin: 16px 0;
 }
 
 /* ---- Sidebar tips ---- */
@@ -293,5 +365,18 @@ function addSampleVideo() {
   height: 1px;
   margin: 12px 16px;
   background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Framework badge ---- */
+.stack {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #dbeafe;
+  background: rgba(59, 130, 246, 0.18);
+  border: 1px solid rgba(59, 130, 246, 0.35);
 }
 </style>

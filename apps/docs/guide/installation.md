@@ -22,13 +22,14 @@ pnpm add @anilkumarthakur/tiptap-extension-resize-youtube
 
 This extension requires the following peer dependencies:
 
+- `@tiptap/core` (^3.15.3)
 - `@tiptap/extension-youtube` (^3.15.3)
 - `@tiptap/pm` (^3.15.3)
 
 Make sure you have these packages installed in your project:
 
 ```bash
-npm install @tiptap/extension-youtube @tiptap/pm
+npm install @tiptap/core @tiptap/extension-youtube @tiptap/pm
 ```
 
 ## Next Steps

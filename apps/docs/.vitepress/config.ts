@@ -39,6 +39,7 @@ export default defineConfig({
           items: [
             { text: 'Basic Setup', link: '/guide/setup' },
             { text: 'Options', link: '/guide/options' },
+            { text: 'Examples (Vue, React, JS)', link: '/guide/examples' },
           ],
         },
       ],

@@ -1,234 +1,207 @@
-import Youtube from '@tiptap/extension-youtube'
-import type { Node as ProseMirrorNode } from '@tiptap/pm/model'
-import type { Editor } from '@tiptap/core'
+import { Youtube, type YoutubeOptions } from '@tiptap/extension-youtube'
+import type { EditorState, Transaction } from '@tiptap/pm/state'
+import { NodeSelection } from '@tiptap/pm/state'
+import { injectStyles } from './styles'
+import {
+  alignmentFromStyle,
+  clampSize,
+  isAlignment,
+  iframeStyle,
+  parseInlineStyle,
+  resolveAlignment,
+  resolveSize,
+  toPixels,
+  type SizeLimits,
+  type VideoSize,
+  type YoutubeAlignment
+} from './utils'
+import { YoutubeResizeView } from './YoutubeResizeView'
 
-interface NodeViewParams {
-  node: ProseMirrorNode
-  editor: Editor
-  getPos: (() => number | undefined) | boolean
+export interface YoutubeResizeOptions extends YoutubeOptions {
+  /** Smallest width a video can be resized to, in pixels. @default 200 */
+  minWidth: number
+  /** Smallest height a video can be resized to, in pixels. @default 112 */
+  minHeight: number
+  /** Largest width in pixels. Videos are also never wider than the editor. @default null (no limit) */
+  maxWidth: number | null
+  /** Largest height in pixels. @default null (no limit) */
+  maxHeight: number | null
+  /**
+   * Keep the aspect ratio when resizing from a corner. Edges always change a single
+   * dimension. Holding Shift inverts both. @default true
+   */
+  lockAspectRatio: boolean
+  /** Alignment of videos that have none set. @default 'left' */
+  alignment: YoutubeAlignment
+  /** Show the alignment / reset toolbar on hover and selection. @default true */
+  toolbar: boolean
+  /** Inject the editor styles into the page. Disable to ship `youtubeResizeStyles` yourself. @default true */
+  injectCSS: boolean
 }
 
-interface AlignmentControl {
-  src: string
-  margin: string
+declare module '@tiptap/core' {
+  interface Commands<ReturnType> {
+    youtubeResize: {
+      /** Aligns the selected YouTube video. */
+      setYoutubeAlignment: (alignment: YoutubeAlignment) => ReturnType
+      /** Resizes the selected YouTube video. Without `height`, the aspect ratio is kept. */
+      setYoutubeSize: (size: { width: number; height?: number }) => ReturnType
+    }
+  }
 }
 
-interface DotPosition {
-  top?: string
-  bottom?: string
-  left?: string
-  right?: string
-  cursor: string
+function selectedVideo(state: EditorState, typeName: string) {
+  const { selection } = state
+  if (selection instanceof NodeSelection && selection.node.type.name === typeName) {
+    return { node: selection.node, pos: selection.from }
+  }
+  return null
 }
 
-export const YoutubeResize = Youtube.extend({
+function defaultSizeOf(options: YoutubeResizeOptions): VideoSize {
+  return { width: toPixels(options.width) ?? 640, height: toPixels(options.height) ?? 360 }
+}
+
+function limitsOf(options: YoutubeResizeOptions): SizeLimits {
+  return {
+    minWidth: options.minWidth,
+    minHeight: options.minHeight,
+    maxWidth: options.maxWidth ?? Infinity,
+    maxHeight: options.maxHeight ?? Infinity
+  }
+}
+
+function setAttributes(tr: Transaction, pos: number, attrs: Record<string, unknown>) {
+  for (const [key, value] of Object.entries(attrs)) tr.setNodeAttribute(pos, key, value)
+  return tr.setSelection(NodeSelection.create(tr.doc, pos))
+}
+
+/**
+ * The YouTube extension from `@tiptap/extension-youtube` with drag-to-resize
+ * handles and an alignment toolbar. Use it instead of `Youtube`, not alongside
+ * it: it accepts all of `Youtube`'s options.
+ */
+export const YoutubeResize = Youtube.extend<YoutubeResizeOptions>({
+  addOptions() {
+    return {
+      ...(this.parent?.() as YoutubeOptions),
+      width: 640,
+      height: 360,
+      minWidth: 200,
+      minHeight: 112,
+      maxWidth: null,
+      maxHeight: null,
+      lockAspectRatio: true,
+      alignment: 'left',
+      toolbar: true,
+      injectCSS: true
+    }
+  },
+
   addAttributes() {
+    const defaultSize = () => defaultSizeOf(this.options)
+
     return {
       ...this.parent?.(),
+
+      width: {
+        default: this.options.width,
+        parseHTML: (element: HTMLElement) =>
+          toPixels(parseInlineStyle(element.getAttribute('style')).width) ??
+          toPixels(element.getAttribute('width')),
+        renderHTML: (attributes: Record<string, unknown>) => ({
+          width: resolveSize(attributes, defaultSize()).width
+        })
+      },
+
+      height: {
+        default: this.options.height,
+        parseHTML: (element: HTMLElement) =>
+          toPixels(parseInlineStyle(element.getAttribute('style')).height) ??
+          toPixels(element.getAttribute('height')),
+        renderHTML: (attributes: Record<string, unknown>) => ({
+          height: resolveSize(attributes, defaultSize()).height
+        })
+      },
+
+      align: {
+        default: null,
+        parseHTML: (element: HTMLElement) => {
+          const value = element.getAttribute('data-align')
+          if (isAlignment(value)) return value
+          return alignmentFromStyle(parseInlineStyle(element.getAttribute('style')))
+        },
+        renderHTML: (attributes: Record<string, unknown>) => {
+          const align = resolveAlignment(attributes, this.options.alignment)
+          return {
+            'data-align': align,
+            style: iframeStyle(resolveSize(attributes, defaultSize()), align)
+          }
+        }
+      },
+
+      // Older versions stored size and alignment as a raw CSS string. It is still
+      // read from saved JSON (see resolveSize/resolveAlignment) and dropped on the next edit.
       style: {
-        default: 'width: 560px; height: 315px; cursor: pointer;',
-        parseHTML: (element: HTMLElement) => element.style.cssText || ''
+        default: null,
+        parseHTML: () => null,
+        renderHTML: () => ({})
       }
     }
   },
 
-  addNodeView() {
-    return (props: NodeViewParams) => {
-      const { node, editor, getPos } = props
-      const { view } = editor
-      const { style } = node.attrs
+  addCommands() {
+    return {
+      ...this.parent?.(),
 
-      // Create Elements
-      const $wrapper: HTMLDivElement = document.createElement('div')
-      const $container: HTMLDivElement = document.createElement('div')
-      const $iframe: HTMLIFrameElement = document.createElement('iframe')
+      setYoutubeAlignment:
+        (alignment: YoutubeAlignment) =>
+        ({ state, tr, dispatch }) => {
+          const video = selectedVideo(state, this.name)
+          if (!video || !isAlignment(alignment)) return false
 
-      $wrapper.style.display = 'flex'
-      $container.style.cssText = `${style}; position: relative; display: inline-block;`
-      $iframe.style.cssText = 'width: 100%; height: 100%; display: block;'
-
-      $container.appendChild($iframe)
-      $wrapper.appendChild($container)
-
-      Object.entries(node.attrs).forEach(([key, value]) => {
-        if (value) $iframe.setAttribute(key, value)
-      })
-
-      if (!editor.isEditable) return { dom: $container }
-
-      // Helper Function to Update Node Attributes
-      const updateNodeAttrs = () => {
-        if (typeof getPos === 'function') {
-          const pos = getPos()
-          if (typeof pos === 'number') {
-            view.dispatch(
-              view.state.tr.setNodeMarkup(pos, null, {
-                ...node.attrs,
-                style: $iframe.style.cssText
-              })
-            )
+          if (dispatch) {
+            const size = resolveSize(video.node.attrs, defaultSizeOf(this.options))
+            setAttributes(tr, video.pos, { ...size, align: alignment, style: null })
           }
+          return true
+        },
+
+      setYoutubeSize:
+        ({ width, height }: { width: number; height?: number }) =>
+        ({ state, tr, dispatch }) => {
+          const video = selectedVideo(state, this.name)
+          if (!video || !(width > 0)) return false
+
+          if (dispatch) {
+            const current = resolveSize(video.node.attrs, defaultSizeOf(this.options))
+            const ratio = height ? undefined : current.width / current.height
+            const size = clampSize(width, height ?? 0, limitsOf(this.options), ratio)
+            const align = resolveAlignment(video.node.attrs, this.options.alignment)
+            setAttributes(tr, video.pos, { ...size, align, style: null })
+          }
+          return true
         }
-      }
-
-      // Create Alignment Controls
-      const createAlignmentControls = (): void => {
-        if ($container.dataset.alignmentActive) return
-
-        const $positionController: HTMLDivElement = document.createElement('div')
-        $positionController.style.cssText =
-          'position: absolute; top: -0px; left: 50%; transform: translateX(-50%); width: 90px; height: 30px; z-index: 999; background-color: rgba(255, 255, 255, 0.8); border-radius: 4px; border: 1px solid #6C6C6C; display: flex; justify-content: space-around; align-items: center; padding: 5px;'
-
-        const alignments: AlignmentControl[] = [
-          {
-            src: 'https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/format_align_left/default/20px.svg',
-            margin: '0 auto 0 0'
-          },
-          {
-            src: 'https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/format_align_center/default/20px.svg',
-            margin: '0 auto'
-          },
-          {
-            src: 'https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/format_align_right/default/20px.svg',
-            margin: '0 0 0 auto'
-          }
-        ]
-
-        alignments.forEach(({ src, margin }: AlignmentControl) => {
-          const $button: HTMLImageElement = document.createElement('img')
-          $button.src = src
-          $button.style.cssText =
-            'width: 24px; height: 24px; cursor: pointer; opacity: 1; transition: opacity 0.2s;'
-
-          $button.addEventListener('mouseover', () => ($button.style.opacity = '0.6'))
-          $button.addEventListener('mouseout', () => ($button.style.opacity = '1'))
-          $button.addEventListener('click', () => {
-            $iframe.style.margin = margin
-            updateNodeAttrs()
-          })
-
-          $positionController.appendChild($button)
-        })
-
-        $container.appendChild($positionController)
-        $container.dataset.alignmentActive = 'true'
-      }
-
-      // Start Resizing Function
-      const startResize = (e: MouseEvent, index: number): void => {
-        e.preventDefault()
-        let isResizing: boolean = true
-        const startX = e.clientX
-        const startY = e.clientY
-        const startWidth = $container.offsetWidth
-        const startHeight = $container.offsetHeight
-
-        const onMouseMove = (e: MouseEvent): void => {
-          if (!isResizing) return
-
-          let newWidth: number = startWidth
-          let newHeight: number = startHeight
-
-          if (index === 0 || index === 2) {
-            newWidth -= e.clientX - startX
-          } else {
-            newWidth += e.clientX - startX
-          }
-
-          if (index === 0 || index === 1) {
-            newHeight -= e.clientY - startY
-          } else {
-            newHeight += e.clientY - startY
-          }
-
-          newWidth = Math.max(150, newWidth)
-          newHeight = Math.max(100, newHeight)
-
-          $container.style.width = `${newWidth}px`
-          $container.style.height = `${newHeight}px`
-          $iframe.style.width = `${newWidth}px`
-          $iframe.style.height = `${newHeight}px`
-        }
-
-        const onMouseUp = (): void => {
-          isResizing = false
-          updateNodeAttrs()
-          document.removeEventListener('mousemove', onMouseMove)
-          document.removeEventListener('mouseup', onMouseUp)
-        }
-
-        document.addEventListener('mousemove', onMouseMove)
-        document.addEventListener('mouseup', onMouseUp)
-      }
-
-      // Add Resizer Dots
-      const addResizeDots = (): void => {
-        if ($container.dataset.resizeActive) return
-
-        const dotPositions: DotPosition[] = [
-          { top: '-6px', left: '-6px', cursor: 'nwse-resize' },
-          { top: '-6px', right: '-6px', cursor: 'nesw-resize' },
-          { bottom: '-6px', left: '-6px', cursor: 'nesw-resize' },
-          { bottom: '-6px', right: '-6px', cursor: 'nwse-resize' }
-        ]
-
-        dotPositions.forEach((pos: DotPosition, index: number) => {
-          const $dot: HTMLDivElement = document.createElement('div')
-          $dot.style.cssText = `
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            background: white;
-            border: 2px solid #6C6C6C;
-            border-radius: 50%;
-            z-index: 10;
-            cursor: ${pos.cursor};
-          `
-          Object.assign($dot.style, pos)
-          $dot.addEventListener('mousedown', (e) => startResize(e, index))
-          $container.appendChild($dot)
-        })
-
-        $container.dataset.resizeActive = 'true'
-      }
-
-      // Click to Add Controls
-      $container.addEventListener('click', (): void => {
-        createAlignmentControls()
-        addResizeDots()
-      })
-
-      // Hover to Show Controls
-      $container.addEventListener('mouseenter', (): void => {
-        createAlignmentControls()
-        addResizeDots()
-      })
-
-      // Hide Controls on Mouse Leave
-      $container.addEventListener('mouseleave', (): void => {
-        $container.querySelectorAll('div').forEach((el: Element) => {
-          if (el !== $container && el !== $iframe) {
-            el.remove()
-          }
-        })
-        $container.dataset.alignmentActive = ''
-        $container.dataset.resizeActive = ''
-      })
-
-      // Hide Controls on Outside Click
-      document.addEventListener('click', (e: MouseEvent): void => {
-        if (!$container.contains(e.target as Node)) {
-          $container.querySelectorAll('div').forEach((el: Element) => {
-            if (el !== $container && el !== $iframe) {
-              el.remove()
-            }
-          })
-          $container.dataset.alignmentActive = ''
-          $container.dataset.resizeActive = ''
-        }
-      })
-
-      return { dom: $wrapper }
     }
+  },
+
+  addNodeView() {
+    return ({ node, editor, getPos }) =>
+      new YoutubeResizeView({
+        node,
+        editor,
+        getPos,
+        options: {
+          defaultSize: defaultSizeOf(this.options),
+          defaultAlignment: this.options.alignment,
+          limits: limitsOf(this.options),
+          lockAspectRatio: this.options.lockAspectRatio,
+          toolbar: this.options.toolbar
+        }
+      })
+  },
+
+  onBeforeCreate() {
+    if (this.options.injectCSS) injectStyles(this.editor.options.injectNonce)
   }
 })

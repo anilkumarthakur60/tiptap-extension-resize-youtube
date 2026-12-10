@@ -2,15 +2,14 @@
 
 ## Complete Setup Example
 
-Here's a complete example of how to set up TipTap with the YouTube Resize extension.
+Here's a complete example of how to set up TipTap with the YouTube Resize extension. Runnable demos for each stack are listed under [Examples](./examples).
 
 ### Vue 3 + TypeScript
 
 ```typescript
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
-import Youtube from '@tiptap/extension-youtube'
-import YoutubeResize from '@anilkumarthakur/tiptap-extension-resize-youtube'
+import { YoutubeResize } from '@anilkumarthakur/tiptap-extension-resize-youtube'
 
 export default {
   components: {
@@ -26,12 +25,10 @@ export default {
             }
           }
         }),
-        Youtube.configure({
-          controls: true,
-          nocookie: false
-        }),
         YoutubeResize.configure({
-          // Your configuration options
+          controls: true,
+          nocookie: false,
+          alignment: 'center'
         })
       ],
       content: `
@@ -52,19 +49,15 @@ export default {
 ```typescript
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
-import Youtube from '@tiptap/extension-youtube'
-import YoutubeResize from '@anilkumarthakur/tiptap-extension-resize-youtube'
+import { YoutubeResize } from '@anilkumarthakur/tiptap-extension-resize-youtube'
 
 export const TipTapEditor = () => {
   const editor = useEditor({
     extensions: [
       StarterKit,
-      Youtube.configure({
+      YoutubeResize.configure({
         controls: true,
         nocookie: true,
-      }),
-      YoutubeResize.configure({
-        // Your configuration options
       }),
     ],
     content: `<p>Start editing your content here...</p>`,
@@ -76,49 +69,26 @@ export const TipTapEditor = () => {
 
 ## Styling
 
-Add CSS to style the resizable YouTube wrapper:
+The editor controls are styled out of the box: the styles are injected automatically (see the `injectCSS` option). To match your design, set these CSS variables on the editor or any ancestor:
 
 ```css
-.tiptap-youtube-resizable {
-  position: relative;
-  overflow: hidden;
-}
-
-.tiptap-youtube-resizable iframe {
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transition: all 0.2s ease;
-}
-
-/* Hover effect - make it more prominent on hover */
-.tiptap-youtube-resizable:hover iframe {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.tiptap-youtube-resize-handle {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  background: #3b82f6;
-  cursor: se-resize;
-  bottom: 0;
-  right: 0;
+.ProseMirror {
+  --tyr-accent: #6366f1; /* handles, selection outline, active button */
+  --tyr-handle-bg: #ffffff;
+  --tyr-toolbar-bg: rgba(17, 24, 39, 0.92);
+  --tyr-toolbar-fg: #f9fafb;
+  --tyr-radius: 8px;
 }
 ```
 
+The HTML from `editor.getHTML()` carries its own inline size and alignment styles, so saved videos render correctly (and shrink on small screens) without any extra CSS.
+
 ## Interactive Behavior
 
-The extension provides an intuitive user experience:
-
-1. **Hover Over Video** - Move your mouse over any embedded YouTube video to reveal:
-   - Resize handles (corner dots)
-   - Alignment controls (left, center, right)
-
-2. **Resize Video** - Drag the corner handles to adjust dimensions
-
-3. **Align Video** - Click alignment buttons to position the video
-
-4. **Hide Controls** - Move your mouse away or click outside to hide controls
+1. **Hover a video** to show the resize handles and the toolbar.
+2. **Drag a handle** to resize. The left/right edges change only the width and the top/bottom edges only the height; corners keep the aspect ratio. Hold <kbd>Shift</kbd> to invert this, and press <kbd>Esc</kbd> to cancel.
+3. **Click the video** to select it. A selected video can be dragged to move it, deleted with <kbd>Backspace</kbd>, or played with a second click.
+4. **Use the toolbar** to align left, center or right, or to reset the size.
 
 ## Next Steps
 

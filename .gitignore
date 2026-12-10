@@ -24,8 +24,8 @@ dist-ssr
 *.sw?
 *.tsbuildinfo
 
-# Example app
-apps/example/.vite
+# Example apps
+apps/example-*/.vite
 
 
 

@@ -23,10 +23,10 @@ features:
     details: 'Position your videos left, center, or right with built-in alignment controls'
   - title: 'TypeScript Support'
     details: 'Fully typed TypeScript support for better development experience'
-  - title: 'TipTap Integration'
-    details: 'Seamlessly integrates with TipTap editor extensions ecosystem'
-  - title: 'Production Ready'
-    details: 'Battle-tested with comprehensive examples and full documentation'
+  - title: 'Any Stack'
+    details: 'Works with Vue, React, Svelte, Angular or plain JavaScript; Vue and React demos included'
+  - title: 'Smooth and Lightweight'
+    details: 'Resizing never reloads the player, works with touch, and adds about 6 KB gzipped'
 ---
 
 ## Interactive Demo

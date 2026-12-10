@@ -8,9 +8,11 @@
   },
   "scripts": {
     "build": "pnpm --filter \"./packages/**\" build",
-    "dev": "pnpm --filter example dev",
-    "build:example": "pnpm --filter example build",
+    "dev:vue": "pnpm --filter example-vue dev",
+    "dev:react": "pnpm --filter example-react dev",
+    "build:examples": "pnpm --filter \"./apps/example-*\" build",
     "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
     "lint": "eslint .",
     "format": "prettier --write packages/*/src",
     "format:check": "prettier --check packages/*/src",

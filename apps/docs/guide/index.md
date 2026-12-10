@@ -11,3 +11,4 @@ Welcome to the TipTap YouTube Resize guide. Learn how to install, configure, and
 
 - [Setup](./setup) - Detailed setup instructions
 - [Options](./options) - Configuration options
+- [Examples](./examples) - Vue, React and plain JavaScript
