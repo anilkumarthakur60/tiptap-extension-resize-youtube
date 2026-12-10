@@ -1,0 +1,259 @@
+/* ---- Page background ---- */
+.page {
+  min-height: 100vh;
+  padding: 32px 16px;
+  background:
+    radial-gradient(1200px 600px at 20% 0%, rgba(99, 102, 241, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 90% 10%, rgba(16, 185, 129, 0.14), transparent 55%),
+    radial-gradient(800px 500px at 40% 100%, rgba(236, 72, 153, 0.12), transparent 60%), #0b1020;
+  color: #e5e7eb;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial,
+    'Apple Color Emoji',
+    'Segoe UI Emoji';
+}
+
+.shell {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---- Header ---- */
+.hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.2px;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: rgba(229, 231, 235, 0.8);
+  line-height: 1.4;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---- Grid ---- */
+.grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1.7fr 0.9fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ---- Cards ---- */
+.card {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.card__head {
+  padding: 16px 16px 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.card__head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.muted {
+  margin: 6px 0 0;
+  color: rgba(229, 231, 235, 0.75);
+  font-size: 13px;
+}
+
+.small {
+  font-size: 12px;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5e7eb;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.95), rgba(59, 130, 246, 0.92));
+  border-color: rgba(99, 102, 241, 0.65);
+}
+
+/* ---- Editor ---- */
+.editorWrap {
+  padding: 16px;
+}
+
+.editor {
+  min-height: 340px;
+  border-radius: 14px;
+  padding: 14px 14px;
+  background: rgba(3, 7, 18, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Tiptap adds ProseMirror class internally */
+.editor .ProseMirror {
+  outline: none;
+  min-height: 310px;
+  line-height: 1.6;
+  color: #f3f4f6;
+}
+
+.editor .ProseMirror p {
+  margin: 0 0 12px;
+}
+
+.editor .ProseMirror h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.editor .ProseMirror a {
+  color: #93c5fd;
+  text-decoration: underline;
+}
+
+/* ---- Insert form ---- */
+.insert {
+  display: flex;
+  gap: 8px;
+  padding: 16px 16px 0;
+}
+
+.insert__input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(3, 7, 18, 0.55);
+  color: inherit;
+  font: inherit;
+}
+
+.insert__input:focus {
+  outline: 2px solid rgba(99, 102, 241, 0.8);
+  outline-offset: 1px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 8px 16px 0;
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+/* ---- Editable toggle ---- */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+
+kbd {
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+}
+
+/* Theme the extension's controls */
+.editor .tiptap-youtube-resize {
+  --tyr-accent: #6366f1;
+  margin: 16px 0;
+}
+
+/* ---- Sidebar tips ---- */
+.tips {
+  margin: 10px 16px 16px;
+  padding-left: 18px;
+  color: rgba(229, 231, 235, 0.85);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.divider {
+  height: 1px;
+  margin: 12px 16px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Framework badge ---- */
+.stack {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #dbeafe;
+  background: rgba(59, 130, 246, 0.18);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}

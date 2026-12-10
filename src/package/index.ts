@@ -1,1 +1,0 @@
-export { YoutubeResize } from './YoutubeResize'
