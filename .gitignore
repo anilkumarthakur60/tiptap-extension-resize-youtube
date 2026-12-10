@@ -32,3 +32,5 @@ apps/example-*/.vite
 # VitePress
 apps/docs/.vitepress/cache
 apps/docs/.vitepress/dist
+# Release tarballs (release workflow)
+/release

@@ -233,7 +233,20 @@ pnpm typecheck && pnpm lint && pnpm format:check
 pnpm docs:dev       # run the docs site
 ```
 
-Publish from the package folder with `pnpm publish` (not `npm publish`), so that `catalog:` versions and `publishConfig` are applied.
+### Releasing
+
+Releases are published to npm by the [Release workflow](https://github.com/anilkumarthakur60/tiptap-extension-resize-youtube/actions/workflows/release.yml) when a GitHub Release is published. It uses npm trusted publishing, so no npm token is stored in the repository, and every version gets a provenance attestation.
+
+1. Bump `version` in `packages/tiptap-extension-resize-youtube/package.json` in a pull request and merge it.
+2. Create a release whose tag is that version with a `v` prefix:
+
+   ```bash
+   gh release create v0.2.0 --generate-notes
+   ```
+
+   Mark it as a pre-release for versions like `0.2.0-beta.1`; those are published under the `next` tag.
+
+The workflow checks that the tag matches `package.json` and that the version isn't on npm yet. It then runs the typecheck, tests and lint, builds, and publishes.
 
 ## Contributing
 
@@ -241,4 +254,4 @@ Contributions are welcome! Feel free to open an [issue](https://github.com/anilk
 
 ## License
 
-MIT License: free to use in commercial and open-source projects.
+[MIT](https://github.com/anilkumarthakur60/tiptap-extension-resize-youtube/blob/main/LICENSE): free to use in commercial and open-source projects.
