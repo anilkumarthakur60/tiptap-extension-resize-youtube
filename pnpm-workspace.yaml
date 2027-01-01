@@ -4,7 +4,7 @@ packages:
 
 # Shared dependency versions. Reference them from a package.json with "catalog:".
 catalog:
-  '@tiptap/core': ^3.35.2
+  '@tiptap/core': ^3.35.3
   '@tiptap/extension-youtube': ^3.35.3
   '@tiptap/pm': ^3.35.2
   '@tiptap/starter-kit': ^3.35.2
