@@ -190,8 +190,8 @@ catalogs:
       specifier: ^3.35.3
       version: 3.35.3
     '@tiptap/pm':
-      specifier: ^3.35.2
-      version: 3.35.2
+      specifier: ^3.35.3
+      version: 3.35.3
     '@tiptap/react':
       specifier: ^3.35.3
       version: 3.35.3
@@ -262,16 +262,16 @@ importers:
         version: link:../../packages/tiptap-extension-resize-youtube
       '@tiptap/core':
         specifier: 'catalog:'
-        version: 3.35.2(@tiptap/pm@3.35.2)
+        version: 3.35.2(@tiptap/pm@3.35.3)
       '@tiptap/extension-youtube':
         specifier: 'catalog:'
-        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
+        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))
       '@tiptap/pm':
         specifier: 'catalog:'
-        version: 3.35.2
+        version: 3.35.3
       '@tiptap/react':
         specifier: 'catalog:'
-        version: 3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tiptap/starter-kit':
         specifier: 'catalog:'
         version: 3.35.2
@@ -308,19 +308,19 @@ importers:
         version: link:../../packages/tiptap-extension-resize-youtube
       '@tiptap/core':
         specifier: 'catalog:'
-        version: 3.35.2(@tiptap/pm@3.35.2)
+        version: 3.35.2(@tiptap/pm@3.35.3)
       '@tiptap/extension-youtube':
         specifier: 'catalog:'
-        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
+        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))
       '@tiptap/pm':
         specifier: 'catalog:'
-        version: 3.35.2
+        version: 3.35.3
       '@tiptap/starter-kit':
         specifier: 'catalog:'
         version: 3.35.2
       '@tiptap/vue-3':
         specifier: 'catalog:'
-        version: 3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(vue@3.5.48(typescript@6.0.3))
+        version: 3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.48(typescript@6.0.3))
       vue:
         specifier: 'catalog:'
         version: 3.5.48(typescript@6.0.3)
@@ -348,22 +348,22 @@ importers:
     devDependencies:
       '@tiptap/core':
         specifier: 'catalog:'
-        version: 3.35.2(@tiptap/pm@3.35.2)
+        version: 3.35.2(@tiptap/pm@3.35.3)
       '@tiptap/extension-document':
         specifier: ^3.35.3
-        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
+        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))
       '@tiptap/extension-paragraph':
         specifier: ^3.35.3
-        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
+        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))
       '@tiptap/extension-text':
         specifier: ^3.35.3
-        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
+        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))
       '@tiptap/extension-youtube':
         specifier: 'catalog:'
-        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
+        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))
       '@tiptap/pm':
         specifier: 'catalog:'
-        version: 3.35.2
+        version: 3.35.3
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -826,6 +826,9 @@ packages:
 
   '@tiptap/pm@3.35.2':
     resolution: {integrity: sha512-7lCaZ79YKAOeRpIiVu6gboTNRsV3AMmD5y7z1WAwmudd7rup0bK7lo+gkRh5IBz1/MCRr8QLBlop5QllpKZ6Pw==}
+
+  '@tiptap/pm@3.35.3':
+    resolution: {integrity: sha512-4zKEl6cjLywBCx0cgoEIswka2DzSFJLdYITWdcuGFJGo+kgIt+FqVaNgN/IUesW9Qbfl669JNEdELKsbzFwaHg==}
 
   '@tiptap/react@3.35.3':
     resolution: {integrity: sha512-PQ8bCpfEddvU9rbJG24N9Pr0ijOV8vsh2Qm2qvOSO9Ppn8DxWrmLzCNI5HqYVv/anjPrOQZ5cCbnwHs7XTsbdA==}
@@ -2313,6 +2316,10 @@ snapshots:
     dependencies:
       '@tiptap/pm': 3.35.2
 
+  '@tiptap/core@3.35.2(@tiptap/pm@3.35.3)':
+    dependencies:
+      '@tiptap/pm': 3.35.3
+
   '@tiptap/extension-blockquote@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)':
     dependencies:
       '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
@@ -2322,11 +2329,11 @@ snapshots:
     dependencies:
       '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
 
-  '@tiptap/extension-bubble-menu@3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)':
+  '@tiptap/extension-bubble-menu@3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)':
     dependencies:
       '@floating-ui/dom': 1.8.0
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
-      '@tiptap/pm': 3.35.2
+      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.3)
+      '@tiptap/pm': 3.35.3
     optional: true
 
   '@tiptap/extension-bullet-list@3.35.2(@tiptap/extension-list@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2))':
@@ -2346,19 +2353,19 @@ snapshots:
     dependencies:
       '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
 
-  '@tiptap/extension-document@3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))':
+  '@tiptap/extension-document@3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
+      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.3)
 
   '@tiptap/extension-dropcursor@3.35.2(@tiptap/extensions@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2))':
     dependencies:
       '@tiptap/extensions': 3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
 
-  '@tiptap/extension-floating-menu@3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)':
+  '@tiptap/extension-floating-menu@3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)':
     dependencies:
       '@floating-ui/dom': 1.8.0
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
-      '@tiptap/pm': 3.35.2
+      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.3)
+      '@tiptap/pm': 3.35.3
     optional: true
 
   '@tiptap/extension-gapcursor@3.35.2(@tiptap/extensions@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2))':
@@ -2409,9 +2416,9 @@ snapshots:
     dependencies:
       '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
 
-  '@tiptap/extension-paragraph@3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))':
+  '@tiptap/extension-paragraph@3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
+      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.3)
 
   '@tiptap/extension-strike@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))':
     dependencies:
@@ -2421,17 +2428,17 @@ snapshots:
     dependencies:
       '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
 
-  '@tiptap/extension-text@3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))':
+  '@tiptap/extension-text@3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
+      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.3)
 
   '@tiptap/extension-underline@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))':
     dependencies:
       '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
 
-  '@tiptap/extension-youtube@3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))':
+  '@tiptap/extension-youtube@3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
+      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.3)
 
   '@tiptap/extensions@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)':
     dependencies:
@@ -2454,10 +2461,26 @@ snapshots:
       prosemirror-transform: 1.12.8
       prosemirror-view: 1.44.2
 
-  '@tiptap/react@3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tiptap/pm@3.35.3':
     dependencies:
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
-      '@tiptap/pm': 3.35.2
+      prosemirror-changeset: 2.4.7
+      prosemirror-commands: 1.7.2
+      prosemirror-dropcursor: 1.8.4
+      prosemirror-gapcursor: 1.4.1
+      prosemirror-history: 1.5.3
+      prosemirror-inputrules: 1.7.0
+      prosemirror-keymap: 1.2.3
+      prosemirror-model: 1.25.13
+      prosemirror-schema-list: 1.6.1
+      prosemirror-state: 1.4.4
+      prosemirror-tables: 1.8.5
+      prosemirror-transform: 1.12.8
+      prosemirror-view: 1.44.2
+
+  '@tiptap/react@3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.3)
+      '@tiptap/pm': 3.35.3
       '@types/react': 19.3.4
       '@types/react-dom': 19.3.0(@types/react@19.3.4)
       '@types/use-sync-external-store': 0.0.6
@@ -2466,8 +2489,8 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       use-sync-external-store: 1.7.0(react@19.3.1)
     optionalDependencies:
-      '@tiptap/extension-bubble-menu': 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
-      '@tiptap/extension-floating-menu': 3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
+      '@tiptap/extension-bubble-menu': 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
+      '@tiptap/extension-floating-menu': 3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
     transitivePeerDependencies:
       - '@floating-ui/dom'
 
@@ -2498,15 +2521,15 @@ snapshots:
       '@tiptap/extensions': 3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
       '@tiptap/pm': 3.35.2
 
-  '@tiptap/vue-3@3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(vue@3.5.48(typescript@6.0.3))':
+  '@tiptap/vue-3@3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@floating-ui/dom': 1.8.0
-      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
-      '@tiptap/pm': 3.35.2
+      '@tiptap/core': 3.35.2(@tiptap/pm@3.35.3)
+      '@tiptap/pm': 3.35.3
       vue: 3.5.48(typescript@6.0.3)
     optionalDependencies:
-      '@tiptap/extension-bubble-menu': 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
-      '@tiptap/extension-floating-menu': 3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
+      '@tiptap/extension-bubble-menu': 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
+      '@tiptap/extension-floating-menu': 3.35.3(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
 
   '@types/chai@5.2.3':
     dependencies:
