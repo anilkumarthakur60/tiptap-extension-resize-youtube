@@ -187,8 +187,8 @@ catalogs:
       specifier: ^3.35.2
       version: 3.35.2
     '@tiptap/extension-youtube':
-      specifier: ^3.35.2
-      version: 3.35.2
+      specifier: ^3.35.3
+      version: 3.35.3
     '@tiptap/pm':
       specifier: ^3.35.2
       version: 3.35.2
@@ -265,7 +265,7 @@ importers:
         version: 3.35.2(@tiptap/pm@3.35.2)
       '@tiptap/extension-youtube':
         specifier: 'catalog:'
-        version: 3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
+        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
       '@tiptap/pm':
         specifier: 'catalog:'
         version: 3.35.2
@@ -311,7 +311,7 @@ importers:
         version: 3.35.2(@tiptap/pm@3.35.2)
       '@tiptap/extension-youtube':
         specifier: 'catalog:'
-        version: 3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
+        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
       '@tiptap/pm':
         specifier: 'catalog:'
         version: 3.35.2
@@ -360,7 +360,7 @@ importers:
         version: 3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
       '@tiptap/extension-youtube':
         specifier: 'catalog:'
-        version: 3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
+        version: 3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))
       '@tiptap/pm':
         specifier: 'catalog:'
         version: 3.35.2
@@ -798,10 +798,10 @@ packages:
     peerDependencies:
       '@tiptap/core': 3.35.2
 
-  '@tiptap/extension-youtube@3.35.2':
-    resolution: {integrity: sha512-2in+7h3EI9uOnGinPi1RiBPKt0JgvuzHw+tTz3qSlwwCvhtfFmzgEIzbDVII7XEHe4HoGFB8sjpqisni1L8Gtw==}
+  '@tiptap/extension-youtube@3.35.3':
+    resolution: {integrity: sha512-hhLrsK/1LYk//Xh6yFvnhuQMKqcpz3oAyk9S/vzzjuPaocOiwBj+Jxs/PBBWq/MgR0bBfGY3d/+/nBNyFWEusg==}
     peerDependencies:
-      '@tiptap/core': 3.35.2
+      '@tiptap/core': 3.35.3
 
   '@tiptap/extensions@3.35.2':
     resolution: {integrity: sha512-0xxjrKEPoSA6O7vzeSYQ8Li/+fephjdDDrtU9jj5OglcWx9MSk9fx6YlCeVE993C1Cj0RAtangP/eWrlwyYnRg==}
@@ -2357,7 +2357,7 @@ snapshots:
     dependencies:
       '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
 
-  '@tiptap/extension-youtube@3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))':
+  '@tiptap/extension-youtube@3.35.3(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))':
     dependencies:
       '@tiptap/core': 3.35.2(@tiptap/pm@3.35.2)
 
