@@ -9,7 +9,7 @@ catalog:
   '@tiptap/pm': ^3.35.2
   '@tiptap/starter-kit': ^3.35.2
   '@tiptap/react': ^3.35.3
-  '@tiptap/vue-3': ^3.35.2
+  '@tiptap/vue-3': ^3.35.3
   '@types/node': ^26.6.11
   '@vitejs/plugin-vue': ^6.1.2
   '@vue/tsconfig': ^0.9.1
